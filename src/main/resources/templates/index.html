@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        /* Style the tab */
+        .tab {
+            overflow: hidden;
+            border: 2px solid #ccc;
+            background-color: #f1f1f1;
+            display: inline-block;
+        }
+
+        /* Style the buttons inside the tab */
+        .tab button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        .inputbox {
+            background-color: inherit;
+            padding-bottom: 10px;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        /* Change background color of buttons on hover */
+        .tab button:hover {
+            background-color: #ddd;
+        }
+
+        /* Create an active/current tablink class */
+        .tab button.active {
+            background-color: #ccc;
+        }
+
+        /* Style the tab content */
+        .tabcontent {
+            display: none;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-top: 1px solid #ccc;
+            border-left: none;
+            border-right: none;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .formcontent {
+            display: none;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-right: none;
+        }
+
+        .topright {
+            float: right;
+            cursor: pointer;
+            font-size: 28px;
+        }
+
+        .topright:hover {
+            color: red;
+        }
+
+        #res {
+            display: none;
+        }
+
+        .form_group form {
+            padding-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Weather Tracker</h1>
+
+    <h2>This web page is designed to display weather forecasts of a specific address, partial address or<br>
+        coordinates for a selection of 'dynamic dates' including 15 days, the current day, previous or upcoming days
+        or<br>
+        input a 'custom range' of dates as optional values to display weather data for that period of time.
+    </h2>
+    <div th:if="${error}" style="color: #b00020; font-weight: bold; margin: 1rem 0;">
+        <p th:text="${error}">Error details will appear here.</p>
+    </div>
+
+    <h3>Please select the required category.</h3>
+    <div class="tab">
+        <button class="tablinks" onclick="opentab(event, 'dyndatescontent')" id="dynamicdates">Dynamic dates</button>
+        <button class="tablinks" onclick="opentab(event, 'custom')" id="Customrange">Custom range</button>
+    </div>
+
+    <div id="dyndatescontent" class="tabcontent">
+        <span onclick="this.parentElement.style.display='none'" class="topright">&times</span>
+        <h3>Weather forecasts based on users choice of range of dates starting from the midnight
+            of the first date and ending<br> at the midnght of the second date</h3>
+        <div class="form_group" id="dyndateform">
+            <form action="/dynamic dates" method="post" th:action="@{/dynamic dates}">
+                <div class="inputbox" id="daterangebox">
+                    <label for="Datesel">Please select the required dates: </label>
+                    <select style="padding: 4px 5px;font-size: 15px;" name="dyndates" id="dyndtsel">
+                        <option value="15days">15 Days</option>
+                        <option value="today">Today</option>
+                        <option value="yesterday">Yesterday</option>
+                        <option value="tomorrow">Tomorrow</option>
+                        <option value="yeartodate">Year to Date</option>
+                        <option value="monthtodate">Month to Date</option>
+                        <option value="last7days">Last 7 Days</option>
+                        <option value="next7days">Next 7 Days</option>
+                        <option value="last24hours">Last 24 Hours</option>
+                    </select>
+                </div>
+                <div class="inputbox" id="locationBox">
+                    <label for="locationval">Enter the required address: </label>
+                    <input type="text" name="locationval" style="padding: 4px 5px;font-size: 15px;" id="locationval" />
+                </div>
+                <div class="inputbox" id="tempbox">
+                    <label for="tempselect">Select the appropriate unit: </label>
+                    <select style="padding: 4px 5px;font-size: 15px;" name="tempselect" id="tempselect">
+                        <option value="us">Farenheit</option>
+                        <option value="metric">Celsius</option>
+                    </select>
+                </div>
+                <button type="submit" id="sbmtbtn">Submit</button>
+            </form>
+        </div>
+        <div class="result" id="dynamicres">
+            <h3>The result is:</h3>
+            <div class="restable" id="dynamictable">
+                <table>
+                    <tr>
+                        <th>Date</th>
+                        <th>Date time Epoch</th>
+                        <th>Temp max</th>
+                        <th>Temp min</th>
+                        <th>Temp</th>
+                        <th>Feels like max</th>
+                        <th>Feels like min</th>
+                        <th>Feels like</th>
+                        <th>Dew</th>
+                        <th>Humidity</th>
+                        <th>Precipitation</th>
+                        <th>Precipitation probability</th>
+                        <th>Precipitation cover</th>
+                        <th>Precipitation type</th>
+                        <th>Snow</th>
+                        <th>Snow depth</th>
+                        <th>Wind gust</th>
+                        <th>Wind speed</th>
+                        <th>Wind direction</th>
+                        <th>Pressure</th>
+                        <th>Cloud cover</th>
+                        <th>Visibility</th>
+                        <th>Solar radiation</th>
+                        <th>Solar Energy</th>
+                        <th>UV index</th>
+                        <th>Severe risk</th>
+                        <th>Sunrise</th>
+                        <th>Sunrise Epoch</th>
+                        <th>Sunset</th>
+                        <th>Sunset Epoch</th>
+                        <th>Moon phase</th>
+                        <th>Conditions</th>
+                        <th>Description</th>
+                        <th>Icon</th>
+                        <th>Stations</th>
+                        <th>Source</th>
+                    </tr>
+                    <tr th:each="day : ${Days}">
+                        <td th:text="${day.datetime}"></td>
+                        <td th:text="${day.datetimeEpoch}"></td>
+                        <td th:text="${day.tempmax}"></td>
+                        <td th:text="${day.tempmin}"></td>
+                        <td th:text="${day.temp}"></td>
+                        <td th:text="${day.feelslikemax}"></td>
+                        <td th:text="${day.feelslikemin}"></td>
+                        <td th:text="${day.feelslike}"></td>
+                        <td th:text="${day.dew}"></td>
+                        <td th:text="${day.humidity}"></td>
+                        <td th:text="${day.precip}"></td>
+                        <td th:text="${day.precipprob}"></td>
+                        <td th:text="${day.precipcover}"></td>
+                        <td th:text="${day.preciptype}"></td>
+                        <td th:text="${day.snow}"></td>
+                        <td th:text="${day.snowdepth}"></td>
+                        <td th:text="${day.windgust}"></td>
+                        <td th:text="${day.windspeed}"></td>
+                        <td th:text="${day.winddir}"></td>
+                        <td th:text="${day.pressure}"></td>
+                        <td th:text="${day.cloudcover}"></td>
+                        <td th:text="${day.visibility}"></td>
+                        <td th:text="${day.solarradiation}"></td>
+                        <td th:text="${day.solarenergy}"></td>
+                        <td th:text="${day.uvindex}"></td>
+                        <td th:text="${day.severerisk}"></td>
+                        <td th:text="${day.sunrise}"></td>
+                        <td th:text="${day.sunriseEpoch}"></td>
+                        <td th:text="${day.sunset}"></td>
+                        <td th:text="${day.sunsetEpoch}"></td>
+                        <td th:text="${day.moonphase}"></td>
+                        <td th:text="${day.conditions}"></td>
+                        <td th:text="${day.description}"></td>
+                        <td th:text="${day.icon}"></td>
+                        <td th:text="${day.stations}"></td>
+                        <td th:text="${day.source}"></td>
+                    </tr>
+                </table>
+            </div>
+            <!--<div th:each="List:${Days}">
+                <ul>
+                    <li> th:text="'JSON: ' +  ${result}" style="white-space: pre"
+                        <span th:text="${List.getDatetime()}">Days will be displayed here</span>
+                        th:text="'JSON: ' +  ${result}" style="white-space: pre"
+                    </li>
+                </ul>
+            </div>-->
+        </div>
+    </div>
+
+    <div id="custom" class="tabcontent">
+        <span onclick="this.parentElement.style.display='none'" class="topright">&times</span>
+        <h3>weather forecasts starting from midnight of the first date and ending at midnight of the second date.
+        </h3>
+
+        <div class="form_group" id="customform">
+            <form action="/custom" method="post" th:action="@{/custom}">
+                <div class="inputbox" id="locationBox">
+                    <label for="locationval">Enter the required address: </label>
+                    <input type="text" style="padding: 4px 5px;font-size: 15px;" id="locationval" name="locationval" />
+                </div>
+                <div class="inputbox" id="tempbox">
+                    <label for="tempval">Select the appropriate unit: </label>
+                    <select style="padding: 4px 5px;font-size: 15px;" name="tempselect" id="tempselect">
+                        <option value="us">Farenheit</option>
+                        <option value="metric">Celsius</option>
+                    </select>
+                </div>
+                <div class="inputbox" id="date1Box">
+                    <label for="date1val">Enter the first date: </label>
+                    <input type="date" style="padding: 4px 5px;font-size: 15px;" id="date1val" name="date1val" />
+                </div>
+                <div class="inputbox" id="date2Box">
+                    <label for="date2val">Enter the second date: </label>
+                    <input type="date" style="padding: 4px 5px;font-size: 15px;" id="date2val" name="date2val" />
+                </div>
+                <button type="submit" id="sbmtbtn">Submit</button>
+            </form>
+        </div>
+        <div class="result" id="customres">
+            <h3>The result is:</h3>
+            <div class="restable" id="customtable">
+                <table>
+                    <tr>
+                        <th>Date</th>
+                        <th>Date time Epoch</th>
+                        <th>Temp max</th>
+                        <th>Temp min</th>
+                        <th>Temp</th>
+                        <th>Feels like max</th>
+                        <th>Feels like min</th>
+                        <th>Feels like</th>
+                        <th>Dew</th>
+                        <th>Humidity</th>
+                        <th>Precipitation</th>
+                        <th>Precipitation probability</th>
+                        <th>Precipitation cover</th>
+                        <th>Precipitation type</th>
+                        <th>Snow</th>
+                        <th>Snow depth</th>
+                        <th>Wind gust</th>
+                        <th>Wind speed</th>
+                        <th>Wind direction</th>
+                        <th>Pressure</th>
+                        <th>Cloud cover</th>
+                        <th>Visibility</th>
+                        <th>Solar radiation</th>
+                        <th>Solar Energy</th>
+                        <th>UV index</th>
+                        <th>Severe risk</th>
+                        <th>Sunrise</th>
+                        <th>Sunrise Epoch</th>
+                        <th>Sunset</th>
+                        <th>Sunset Epoch</th>
+                        <th>Moon phase</th>
+                        <th>Conditions</th>
+                        <th>Description</th>
+                        <th>Icon</th>
+                        <th>Stations</th>
+                        <th>Source</th>
+                    </tr>
+                    <tr th:each="List:${Days}">
+                        <td th:text="${List.getDatetime()}">Date</td>
+                        <td th:text="${List.getDatetimeEpoch()}">DatetimeEpoch</td>
+                        <td th:text="${List.getTempmax()}">Tempmax</td>
+                        <td th:text="${List.getTempmin()}">Tempmin</td>
+                        <td th:text="${List.getTemp()}">Temp</td>
+                        <td th:text="${List.getFeelslikemax()}">Feelslikemax</td>
+                        <td th:text="${List.getFeelslikemin()}">Feelslikemin</td>
+                        <td th:text="${List.getFeelslike()}">Feelslike</td>
+                        <td th:text="${List.getDew()}">Dew</td>
+                        <td th:text="${List.getHumidity()}">Humidity</td>
+                        <td th:text="${List.getPrecip()}">Precipitation</td>
+                        <td th:text="${List.getPrecipprob()}">Precipitation_probability</td>
+                        <td th:text="${List.getPrecipcover()}">Precipitation_cover</td>
+                        <td th:text="${List.getPreciptype()}">Precipitation_type</td>
+                        <td th:text="${List.getSnow()}">Snow</td>
+                        <td th:text="${List.getSnowdepth()}">Snow_depth</td>
+                        <td th:text="${List.getWindgust()}">Wind_gust</td>
+                        <td th:text="${List.getWindspeed()}">Wind_speed</td>
+                        <td th:text="${List.getWinddir()}">Wind direction will be displayed here</td>
+                        <td th:text="${List.getPressure()}">Pressure will be displayed here</td>
+                        <td th:text="${List.getCloudcover()}">Cloud_cover</td>
+                        <td th:text="${List.getVisibility()}">Visibility</td>
+                        <td th:text="${List.getSolarradiation()}">Solar_radiation</td>
+                        <td th:text="${List.getSolarenergy()}">Solar_energy</td>
+                        <td th:text="${List.getUvindex()}">UV_index</td>
+                        <td th:text="${List.getSevererisk()}">Severe_risk</td>
+                        <td th:text="${List.getSunrise()}">Sunrise</td>
+                        <td th:text="${List.getSunriseEpoch()}">SunriseEpoch</td>
+                        <td th:text="${List.getSunset()}">Sunset will be displayed here</td>
+                        <td th:text="${List.getSunsetEpoch()}">SunsetEpoch</td>
+                        <td th:text="${List.getMoonphase()}">Moon_phase</td>
+                        <td th:text="${List.getConditions()}">Conditions</td>
+                        <td th:text="${List.getDescription()}">Description</td>
+                        <td th:text="${List.getIcon()}">Icon</td>
+                        <td th:text="${List.getStations()}">Stations</td>
+                        <td th:text="${List.getSource()}">Source</td>
+                    </tr>
+                </table>
+            </div>
+            <!--<span th:text="'JSON: ' +  ${result}" style="white-space: pre"></span>-->
+        </div>
+    </div>
+
+
+    <script>
+
+        window.onload = function () {
+            const activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                document.getElementById(activeTab).click();
+            } else {
+                document.getElementById("dynamicdates").click();
+            }
+        };
+
+        function opentab(evt, tabName) {
+            var i, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+            localStorage.setItem('activeTab', evt.currentTarget.id);
+        }
+
+    </script>
+</body>
+
+</html>
