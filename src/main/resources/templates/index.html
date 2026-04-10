@@ -140,10 +140,9 @@
         <div class="result" id="dynamicres">
             <h3>The result is:</h3>
             <div class="restable" id="dynamictable">
-                <table>
+                <table style="border: 1px solid #000000;">
                     <tr>
                         <th>Date</th>
-                        <th>Date time Epoch</th>
                         <th>Temp max</th>
                         <th>Temp min</th>
                         <th>Temp</th>
@@ -154,13 +153,10 @@
                         <th>Humidity</th>
                         <th>Precipitation</th>
                         <th>Precipitation probability</th>
-                        <th>Precipitation cover</th>
-                        <th>Precipitation type</th>
                         <th>Snow</th>
                         <th>Snow depth</th>
                         <th>Wind gust</th>
                         <th>Wind speed</th>
-                        <th>Wind direction</th>
                         <th>Pressure</th>
                         <th>Cloud cover</th>
                         <th>Visibility</th>
@@ -169,53 +165,39 @@
                         <th>UV index</th>
                         <th>Severe risk</th>
                         <th>Sunrise</th>
-                        <th>Sunrise Epoch</th>
                         <th>Sunset</th>
-                        <th>Sunset Epoch</th>
                         <th>Moon phase</th>
                         <th>Conditions</th>
                         <th>Description</th>
-                        <th>Icon</th>
-                        <th>Stations</th>
-                        <th>Source</th>
                     </tr>
-                    <tr th:each="day : ${Days}">
-                        <td th:text="${day.datetime}"></td>
-                        <td th:text="${day.datetimeEpoch}"></td>
-                        <td th:text="${day.tempmax}"></td>
-                        <td th:text="${day.tempmin}"></td>
-                        <td th:text="${day.temp}"></td>
-                        <td th:text="${day.feelslikemax}"></td>
-                        <td th:text="${day.feelslikemin}"></td>
-                        <td th:text="${day.feelslike}"></td>
-                        <td th:text="${day.dew}"></td>
-                        <td th:text="${day.humidity}"></td>
-                        <td th:text="${day.precip}"></td>
-                        <td th:text="${day.precipprob}"></td>
-                        <td th:text="${day.precipcover}"></td>
-                        <td th:text="${day.preciptype}"></td>
-                        <td th:text="${day.snow}"></td>
-                        <td th:text="${day.snowdepth}"></td>
-                        <td th:text="${day.windgust}"></td>
-                        <td th:text="${day.windspeed}"></td>
-                        <td th:text="${day.winddir}"></td>
-                        <td th:text="${day.pressure}"></td>
-                        <td th:text="${day.cloudcover}"></td>
-                        <td th:text="${day.visibility}"></td>
-                        <td th:text="${day.solarradiation}"></td>
-                        <td th:text="${day.solarenergy}"></td>
-                        <td th:text="${day.uvindex}"></td>
-                        <td th:text="${day.severerisk}"></td>
-                        <td th:text="${day.sunrise}"></td>
-                        <td th:text="${day.sunriseEpoch}"></td>
-                        <td th:text="${day.sunset}"></td>
-                        <td th:text="${day.sunsetEpoch}"></td>
-                        <td th:text="${day.moonphase}"></td>
-                        <td th:text="${day.conditions}"></td>
-                        <td th:text="${day.description}"></td>
-                        <td th:text="${day.icon}"></td>
-                        <td th:text="${day.stations}"></td>
-                        <td th:text="${day.source}"></td>
+                    <tr th:each="List:${DynDays}">
+                        <td th:text="${List.getDatetime()}">Date</td>
+                        <td th:text="${List.getTempmax()}">Tempmax</td>
+                        <td th:text="${List.getTempmin()}">Tempmin</td>
+                        <td th:text="${List.getTemp()}">Temp</td>
+                        <td th:text="${List.getFeelslikemax()}">Feelslikemax</td>
+                        <td th:text="${List.getFeelslikemin()}">Feelslikemin</td>
+                        <td th:text="${List.getFeelslike()}">Feelslike</td>
+                        <td th:text="${List.getDew()}">Dew</td>
+                        <td th:text="${List.getHumidity()}">Humidity</td>
+                        <td th:text="${List.getPrecip()}">Precipitation</td>
+                        <td th:text="${List.getPrecipprob()}">Precipitation_probability</td>
+                        <td th:text="${List.getSnow()}">Snow</td>
+                        <td th:text="${List.getSnowdepth()}">Snow_depth</td>
+                        <td th:text="${List.getWindgust()}">Wind_gust</td>
+                        <td th:text="${List.getWindspeed()}">Wind_speed</td>
+                        <td th:text="${List.getPressure()}">Pressure will be displayed here</td>
+                        <td th:text="${List.getCloudcover()}">Cloud_cover</td>
+                        <td th:text="${List.getVisibility()}">Visibility</td>
+                        <td th:text="${List.getSolarradiation()}">Solar_radiation</td>
+                        <td th:text="${List.getSolarenergy()}">Solar_energy</td>
+                        <td th:text="${List.getUvindex()}">UV_index</td>
+                        <td th:text="${List.getSevererisk()}">Severe_risk</td>
+                        <td th:text="${List.getSunrise()}">Sunrise</td>
+                        <td th:text="${List.getSunset()}">Sunset will be displayed here</td>
+                        <td th:text="${List.getMoonphase()}">Moon_phase</td>
+                        <td th:text="${List.getConditions()}">Conditions</td>
+                        <td th:text="${List.getDescription()}">Description</td>
                     </tr>
                 </table>
             </div>
@@ -265,7 +247,6 @@
                 <table>
                     <tr>
                         <th>Date</th>
-                        <th>Date time Epoch</th>
                         <th>Temp max</th>
                         <th>Temp min</th>
                         <th>Temp</th>
@@ -276,13 +257,10 @@
                         <th>Humidity</th>
                         <th>Precipitation</th>
                         <th>Precipitation probability</th>
-                        <th>Precipitation cover</th>
-                        <th>Precipitation type</th>
                         <th>Snow</th>
                         <th>Snow depth</th>
                         <th>Wind gust</th>
                         <th>Wind speed</th>
-                        <th>Wind direction</th>
                         <th>Pressure</th>
                         <th>Cloud cover</th>
                         <th>Visibility</th>
@@ -291,19 +269,13 @@
                         <th>UV index</th>
                         <th>Severe risk</th>
                         <th>Sunrise</th>
-                        <th>Sunrise Epoch</th>
                         <th>Sunset</th>
-                        <th>Sunset Epoch</th>
                         <th>Moon phase</th>
                         <th>Conditions</th>
                         <th>Description</th>
-                        <th>Icon</th>
-                        <th>Stations</th>
-                        <th>Source</th>
                     </tr>
-                    <tr th:each="List:${Days}">
+                    <tr th:each="List:${CustomDays}">
                         <td th:text="${List.getDatetime()}">Date</td>
-                        <td th:text="${List.getDatetimeEpoch()}">DatetimeEpoch</td>
                         <td th:text="${List.getTempmax()}">Tempmax</td>
                         <td th:text="${List.getTempmin()}">Tempmin</td>
                         <td th:text="${List.getTemp()}">Temp</td>
@@ -314,13 +286,10 @@
                         <td th:text="${List.getHumidity()}">Humidity</td>
                         <td th:text="${List.getPrecip()}">Precipitation</td>
                         <td th:text="${List.getPrecipprob()}">Precipitation_probability</td>
-                        <td th:text="${List.getPrecipcover()}">Precipitation_cover</td>
-                        <td th:text="${List.getPreciptype()}">Precipitation_type</td>
                         <td th:text="${List.getSnow()}">Snow</td>
                         <td th:text="${List.getSnowdepth()}">Snow_depth</td>
                         <td th:text="${List.getWindgust()}">Wind_gust</td>
                         <td th:text="${List.getWindspeed()}">Wind_speed</td>
-                        <td th:text="${List.getWinddir()}">Wind direction will be displayed here</td>
                         <td th:text="${List.getPressure()}">Pressure will be displayed here</td>
                         <td th:text="${List.getCloudcover()}">Cloud_cover</td>
                         <td th:text="${List.getVisibility()}">Visibility</td>
@@ -329,15 +298,10 @@
                         <td th:text="${List.getUvindex()}">UV_index</td>
                         <td th:text="${List.getSevererisk()}">Severe_risk</td>
                         <td th:text="${List.getSunrise()}">Sunrise</td>
-                        <td th:text="${List.getSunriseEpoch()}">SunriseEpoch</td>
                         <td th:text="${List.getSunset()}">Sunset will be displayed here</td>
-                        <td th:text="${List.getSunsetEpoch()}">SunsetEpoch</td>
                         <td th:text="${List.getMoonphase()}">Moon_phase</td>
                         <td th:text="${List.getConditions()}">Conditions</td>
                         <td th:text="${List.getDescription()}">Description</td>
-                        <td th:text="${List.getIcon()}">Icon</td>
-                        <td th:text="${List.getStations()}">Stations</td>
-                        <td th:text="${List.getSource()}">Source</td>
                     </tr>
                 </table>
             </div>

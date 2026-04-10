@@ -1,16 +1,11 @@
 package com.example.weather_tracker.model;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.List;
 
 public class Days {
 
     @JsonProperty("datetime")
     private String datetime;
-
-    @JsonProperty("datetimeEpoch")
-    private long datetimeEpoch;
 
     @JsonProperty("tempmax")
     private double tempmax;
@@ -42,13 +37,6 @@ public class Days {
     @JsonProperty("precipprob")
     private double precipprob; // "precipprob" : 0.0,
 
-    @JsonProperty("precipcover")
-    private double precipcover; // "precipcover" : 0.0,
-
-    @JsonProperty("preciptype")
-    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
-    private List<String> preciptype; // "preciptype" : ["rain"] or null
-
     @JsonProperty("snow")
     private double snow; // "snow" : 0.0,
 
@@ -60,9 +48,6 @@ public class Days {
 
     @JsonProperty("windspeed")
     private double windspeed; // "windspeed" : 6.7,
-
-    @JsonProperty("winddir")
-    private double winddir; // "winddir" : 290.7,
 
     @JsonProperty("pressure")
     private double pressure; // "pressure" : 1007.3,
@@ -88,14 +73,8 @@ public class Days {
     @JsonProperty("sunrise")
     private String sunrise; // "sunrise" : "06:40:03",
 
-    @JsonProperty("sunriseEpoch")
-    private long sunriseEpoch; // "sunriseEpoch" : 1772845803,
-
     @JsonProperty("sunset")
     private String sunset; // "sunset" : "18:24:44",
-
-    @JsonProperty("sunsetEpoch")
-    private long sunsetEpoch; // "sunsetEpoch" : 1772888084,
 
     @JsonProperty("moonphase")
     private double moonphase; // "moonphase" : 0.62,
@@ -106,35 +85,18 @@ public class Days {
     @JsonProperty("description")
     private String description; // "description" : "Clear conditions throughout the day.",
 
-    @JsonProperty("icon")
-    private String icon; // "icon" : "clear-day",
-
-    @JsonProperty("stations")
-    private List<String> stations; // "stations" : null,
-
-    @JsonProperty("source")
-    private String source; // "source" : "fcst"
-
     @Override
     public String toString() {
-        return "datetime=" + datetime + "<br>datetimeEpoch=" + datetimeEpoch + "<br>tempmax=" + tempmax + "<br>tempmin="
-                + tempmin + "<br>temp=" + temp + "<br>feelslikemax=" + feelslikemax + "<br>feelslikemin=" + feelslikemin
+        return "datetime=" + datetime + "<br>tempmax=" + tempmax + "<br>tempmin=" + tempmin + "<br>temp=" + temp
+                + "<br>feelslikemax=" + feelslikemax + "<br>feelslikemin=" + feelslikemin
                 + "<br>feelslike=" + feelslike + "<br>dew=" + dew + "<br>humidity=" + humidity + "<br>precip=" + precip
-                + "<br>precipprob=" + precipprob + "<br>precipcover=" + precipcover + "<br>preciptype=" + preciptype
-                + "<br>snow=" + snow + "<br>snowdepth=" + snowdepth + "<br>windgust=" + windgust + "<br>windspeed="
-                + windspeed
-                + "<br>winddir=" + winddir + "<br>pressure=" + pressure + "<br>cloudcover=" + cloudcover
-                + "<br>visibility="
+                + "<br>precipprob=" + precipprob + "<br>snow=" + snow + "<br>snowdepth=" + snowdepth + "<br>windgust="
+                + windgust + "<br>windspeed="
+                + windspeed + "<br>pressure=" + pressure + "<br>cloudcover=" + cloudcover + "<br>visibility="
                 + visibility + "<br>solarradiation=" + solarradiation + "<br>solarenergy=" + solarenergy
-                + "<br>uvindex="
-                + uvindex + "<br>severerisk=" + severerisk + "<br>sunrise=" + sunrise + "<br>sunriseEpoch="
-                + sunriseEpoch
-                + "<br>sunset=" + sunset + "<br>sunsetEpoch=" + sunsetEpoch + "<br>moonphase=" + moonphase
-                + "<br>conditions="
-                + "<br>description=" + description + "<br>icon=" + icon + "<br>preciptype=" + preciptype
-                + "<br>stations="
-                + stations
-                + "<br>source=" + source + "<br>";
+                + "<br>uvindex=" + uvindex + "<br>severerisk=" + severerisk + "<br>sunrise=" + sunrise + "<br>sunset="
+                + sunset + "<br>moonphase=" + moonphase
+                + "<br>conditions=" + "<br>description=" + description + "<br>";
     }
 
     public String getDatetime() {
@@ -143,14 +105,6 @@ public class Days {
 
     public void setDatetime(String datetime) {
         this.datetime = datetime;
-    }
-
-    public long getDatetimeEpoch() {
-        return datetimeEpoch;
-    }
-
-    public void setDatetimeEpoch(long datetimeEpoch) {
-        this.datetimeEpoch = datetimeEpoch;
     }
 
     public double getTempmax() {
@@ -233,26 +187,6 @@ public class Days {
         this.precipprob = precipprob;
     }
 
-    public double getPrecipcover() {
-        return precipcover;
-    }
-
-    public void setPrecipcover(double precipcover) {
-        this.precipcover = precipcover;
-    }
-
-    public List<String> getPreciptype() {
-        return preciptype;
-    }
-
-    public void setPreciptype(List<String> preciptype) {
-        this.preciptype = preciptype;
-    }
-
-    public String getPreciptypeFirst() {
-        return (preciptype == null || preciptype.isEmpty()) ? null : preciptype.get(0);
-    }
-
     public double getSnow() {
         return snow;
     }
@@ -283,14 +217,6 @@ public class Days {
 
     public void setWindspeed(double windspeed) {
         this.windspeed = windspeed;
-    }
-
-    public double getWinddir() {
-        return winddir;
-    }
-
-    public void setWinddir(double winddir) {
-        this.winddir = winddir;
     }
 
     public double getPressure() {
@@ -357,28 +283,12 @@ public class Days {
         this.sunrise = sunrise;
     }
 
-    public long getSunriseEpoch() {
-        return sunriseEpoch;
-    }
-
-    public void setSunriseEpoch(long sunriseEpoch) {
-        this.sunriseEpoch = sunriseEpoch;
-    }
-
     public String getSunset() {
         return sunset;
     }
 
     public void setSunset(String sunset) {
         this.sunset = sunset;
-    }
-
-    public long getSunsetEpoch() {
-        return sunsetEpoch;
-    }
-
-    public void setSunsetEpoch(long sunsetEpoch) {
-        this.sunsetEpoch = sunsetEpoch;
     }
 
     public double getMoonphase() {
@@ -403,30 +313,6 @@ public class Days {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public String getIcon() {
-        return icon;
-    }
-
-    public void setIcon(String icon) {
-        this.icon = icon;
-    }
-
-    public List<String> getStations() {
-        return stations;
-    }
-
-    public void setStations(List<String> stations) {
-        this.stations = stations;
-    }
-
-    public String getSource() {
-        return source;
-    }
-
-    public void setSource(String source) {
-        this.source = source;
     }
 
 }

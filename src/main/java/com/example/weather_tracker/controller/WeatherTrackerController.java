@@ -34,7 +34,7 @@ public class WeatherTrackerController {
 		String apiurl = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/";
 		try {
 			WeatherResponse result = wtService.dynamicAPICall(apiurl, locationvalue, dyndatesval, unitGroup);
-			model.addAttribute("Days", result.getDays());
+			model.addAttribute("DynDays", result.getDays());
 			return "index";
 		} catch (Exception e) {
 			model.addAttribute("error", "Could not fetch weather data: " + e.getMessage());
@@ -50,7 +50,7 @@ public class WeatherTrackerController {
 		try {
 			WeatherResponse result = wtService.customAPICall(apiurl, locationvalue, date1value, date2value,
 					unitGroup);
-			model.addAttribute("Days", result.getDays());
+			model.addAttribute("CustomDays", result.getDays());
 			return "index";
 		} catch (Exception e) {
 			model.addAttribute("error", "Could not fetch weather data: " + e.getMessage());
