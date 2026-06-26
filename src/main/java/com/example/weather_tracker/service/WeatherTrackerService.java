@@ -9,13 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import reactor.core.publisher.Mono;
 import org.springframework.core.env.Environment;
 
-//import redis.clients.jedis.UnifiedJedis;
-
 @Service
 public class WeatherTrackerService {
     private final WebClient.Builder webBuilder;
     private Environment environment;
-    // private final UnifiedJedis jedis;
 
     @Autowired
     public WeatherTrackerService(WebClient.Builder webBuilder, Environment environment) {
