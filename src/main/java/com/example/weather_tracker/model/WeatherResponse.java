@@ -21,7 +21,7 @@ public class WeatherResponse {
 
     public void printDays() {
         for (Days cd : this.days) {
-            IO.println(cd.toString());
+            System.out.println(cd.toString());
         }
     }
 
